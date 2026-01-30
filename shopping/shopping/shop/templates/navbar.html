@@ -1,0 +1,111 @@
+<nav class="navbar navbar-expand-lg navbar-dark shadow-lg sticky-top" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d3436 100%); border-radius: 0 0 25px 25px; border-bottom: 3px solid #f1c40f;">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+            <div class="bg-warning rounded-circle p-2 me-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                <i class="fas fa-bolt text-dark"></i>
+            </div>
+            <span style="letter-spacing: 1px;">Aladjmichi <span class="text-warning">ElectroMart</span></span>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="fas fa-bars text-warning"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="/">
+                        <i class="fas fa-home me-1 text-warning"></i> Ana Sayfa
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="/kategori">
+                        <i class="fas fa-th-large me-1 text-warning"></i> Kategoriler
+                    </a>
+                </li>
+
+                {% if user.is_authenticated %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle px-3" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle me-1"></i> {{ user.username }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="border-radius: 15px;">
+                        <li><a class="dropdown-item" href="/accounts/profile"><i class="fas fa-cog me-2"></i> Profilim</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="/accounts/logout"><i class="fas fa-sign-out-alt me-2"></i> Çıkış Yap</a></li>
+                    </ul>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="/accounts/login">
+                        <i class="fas fa-sign-in-alt me-1 text-warning"></i> Giriş
+                    </a>
+                </li>
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-warning btn-sm rounded-pill px-4 fw-bold" href="/accounts/register">
+                        Kayıt Ol
+                    </a>
+                </li>
+                {% endif %}
+
+                <li class="nav-item ms-lg-3">
+                    <a href="/cart/" class="nav-link position-relative d-inline-block p-2 cart-icon-wrapper">
+                        <i class="fas fa-shopping-cart fa-lg"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light" style="font-size: 0.65rem;">
+                            {% if request.session.cart %}
+                                {{ request.session.cart.keys|length }}
+                            {% else %}
+                                0
+                            {% endif %}
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* تحسينات بصرية لشريط التنقل */
+    .nav-link {
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        color: rgba(255,255,255,0.8) !important;
+    }
+    
+    .nav-link:hover {
+        color: #f1c40f !important;
+        transform: translateY(-2px);
+    }
+
+    .navbar-brand:hover {
+        transform: scale(1.02);
+        transition: 0.3s;
+    }
+
+    .cart-icon-wrapper {
+        background: rgba(255,255,255,0.1);
+        border-radius: 12px;
+        transition: 0.3s;
+    }
+
+    .cart-icon-wrapper:hover {
+        background: #f1c40f;
+        color: #000 !important;
+    }
+
+    /* جعل السلة تظهر بشكل أوضح فوق الخلفية الداكنة */
+    .cart-icon-wrapper i {
+        color: #f1c40f;
+    }
+    .cart-icon-wrapper:hover i {
+        color: #000;
+    }
+    
+    .sticky-top {
+        z-index: 1030;
+    }
+</style>

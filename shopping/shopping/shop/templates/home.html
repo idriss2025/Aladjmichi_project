@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    /* تحسين حركة البطاقات - Aladjmichi Style */
+    .category-card {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border-radius: 25px !important;
+        overflow: hidden;
+        border: 1px solid rgba(0,0,0,0.05) !important;
+        background: #fff;
+    }
+    
+    .category-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    /* قسم الترحيب الملكي */
+    .hero-section {
+        background: linear-gradient(135deg, #1a1a1a 0%, #34495e 100%);
+        color: white;
+        border-radius: 30px;
+        padding: 5rem 2rem;
+        border: none;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 300px;
+        height: 300px;
+        background: rgba(241, 196, 15, 0.1);
+        border-radius: 50%;
+    }
+
+    /* تخصيص الشارات (Badges) */
+    .sub-category-badge {
+        background-color: #f8f9fa;
+        color: #2c3e50;
+        border: 1px solid #dee2e6;
+        transition: 0.3s;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .sub-category-badge:hover {
+        background-color: #f1c40f;
+        color: #000;
+        border-color: #f1c40f;
+    }
+
+    .btn-view-products {
+        background: #f1c40f;
+        color: #000;
+        font-weight: 700;
+        border-radius: 12px;
+        transition: 0.3s;
+        border: none;
+    }
+
+    .btn-view-products:hover {
+        background: #000;
+        color: #f1c40f;
+        transform: scale(1.05);
+    }
+</style>
+
+<div class="container my-5">
+
+    <div class="text-center mb-5 hero-section shadow-lg animate__animated animate__fadeIn">
+        <h1 class="display-4 fw-bold text-white mb-3">
+            <i class="fas fa-microchip me-2" style="color: #f1c40f;"></i>Aladjmichi ElectroMart
+        </h1>
+        <p class="lead" style="opacity: 0.9; letter-spacing: 1px;">
+            Geleceğin Teknolojisini İdriss Aladjmichi Güvencesiyle Keşfedin!
+        </p>
+        <div class="mt-4">
+            <span class="badge rounded-pill bg-light text-dark px-3 py-2">Premium Elektronik</span>
+            <span class="badge rounded-pill bg-warning text-dark px-3 py-2 ms-2">Hızlı Teslimat</span>
+        </div>
+    </div>
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-uppercase position-relative d-inline-block" style="color: #1a1a1a; letter-spacing: 2px;">
+            Kategorilerimiz
+            <span style="display:block; height:4px; width:50px; background: #f1c40f; margin: 12px auto 0; border-radius: 2px;"></span>
+        </h2>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        
+        {% for category in categories %}
+        <div class="col">
+            <div class="card h-100 category-card shadow-sm border-0">
+                
+                <div style="height: 240px; overflow: hidden; position: relative; background: #fdfdfd;">
+                    {% if category.category_image %}
+                        <img src="{{ category.category_image.url }}" 
+                             alt="{{ category.category_name }}" 
+                             class="card-img-top w-100 h-100" 
+                             style="object-fit: cover; transition: 0.5s;">
+                    {% else %}
+                        <div class="d-flex align-items-center justify-content-center h-100 bg-light text-muted opacity-50">
+                            <i class="fas fa-laptop-code fa-4x"></i>
+                        </div>
+                    {% endif %}
+                    <div class="position-absolute top-0 end-0 m-3">
+                        <span class="badge bg-dark shadow-sm">Elektronik</span>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 text-center">
+                    <h4 class="card-title mb-3 fw-bold" style="color: #1a1a1a;">
+                        {{ category.category_name }}
+                    </h4>
+                    
+                    <hr class="w-25 mx-auto my-3" style="border-top: 2px solid #f1c40f; opacity: 1;">
+
+                    <p class="small text-muted text-uppercase fw-bold mb-2" style="font-size: 0.7rem; letter-spacing: 1px;">Alt Kategoriler</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                        {% for sub in category.altkategoriler.all %}
+                            <span class="badge rounded-pill sub-category-badge px-3 py-2">
+                                {{ sub.category_name }}
+                            </span>
+                        {% empty %}
+                            <small class="text-muted italic">Genel Ürünler</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-grid">
+                        <a href="{% url 'category_details' category.id %}" class="btn btn-view-products py-3">
+                            <i class="fas fa-shopping-bag me-2"></i>Ürünleri Gör
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

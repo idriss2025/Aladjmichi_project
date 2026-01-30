@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Aladjmichi ElectroMart الفخمة - Modern Dark Theme */
+    :root {
+        --primary-gradient: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+        --accent-color: #f1c40f; /* لون الذهب للإشعارات */
+        --text-dark: #1a1a1a;
+        --bg-light: #f8f9fa;
+    }
+
+    .nova-wrapper {
+        background-color: var(--bg-light) !important;
+        padding: 60px 0 !important;
+        min-height: 100vh;
+    }
+
+    .product-card-nova {
+        background: #ffffff !important;
+        border-radius: 25px !important;
+        border: 1px solid rgba(0,0,0,0.05) !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+        position: relative;
+    }
+
+    .product-card-nova:hover {
+        transform: translateY(-12px) !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .nova-img-container {
+        background: #ffffff !important;
+        height: 240px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 20px !important;
+        position: relative;
+    }
+
+    .nova-img {
+        max-height: 100% !important;
+        max-width: 100% !important;
+        object-fit: contain !important;
+        transition: 0.5s;
+    }
+
+    .product-card-nova:hover .nova-img {
+        transform: scale(1.08);
+    }
+
+    .nova-body {
+        padding: 20px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        flex-grow: 1 !important;
+    }
+
+    .nova-price-box {
+        background: var(--primary-gradient) !important;
+        color: white !important;
+        border-radius: 15px !important;
+        padding: 12px !important;
+        text-align: center !important;
+        margin: 15px 0 !important;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .nova-btn {
+        background: var(--text-dark) !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 14px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: 0.3s !important;
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .nova-btn:hover {
+        background: #34495e !important;
+        transform: scale(1.02);
+    }
+
+    .qty-nova {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        background: #f1f2f6 !important;
+        border-radius: 12px !important;
+        padding: 5px 12px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .qty-input-nova {
+        border: none !important;
+        background: transparent !important;
+        text-align: center !important;
+        width: 40px !important;
+        font-weight: 800 !important;
+        color: #2c3e50 !important;
+        font-size: 1.1rem;
+    }
+</style>
+
+<div class="nova-wrapper">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold" style="color: var(--text-dark); text-transform: uppercase; letter-spacing: 2px;">
+                {{ category.name }}
+            </h1>
+            <div style="width: 60px; height: 4px; background: var(--primary-gradient); margin: 10px auto; border-radius: 10px;"></div>
+            <p class="text-muted small">Aladjmichi ElectroMart Özel Koleksiyonu</p>
+        </div>
+
+        <div class="row g-4">
+            {% for product in products %}
+            <div class="col-lg-4 col-md-6">
+                <div class="product-card-nova">
+                    
+                    <div class="nova-img-container">
+                        <span class="badge position-absolute top-0 start-0 m-3" style="background: var(--accent-color); color: #000; border-radius: 8px; padding: 6px 12px; font-weight: bold;">Fırsat</span>
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" class="nova-img" alt="{{ product.name }}">
+                        {% endif %}
+                    </div>
+
+                    <div class="nova-body">
+                        <small class="text-muted fw-bold">
+                            <i class="fas fa-shield-alt text-dark me-1"></i> İdriss Aladjmichi Güvencesi
+                        </small>
+                        <h4 class="fw-bold mt-2" style="color: var(--text-dark); height: 50px; overflow: hidden; font-size: 1.2rem;">
+                            {{ product.name }}
+                        </h4>
+                        
+                        <div class="d-flex gap-2 mb-2">
+                            <span style="font-size: 0.7rem; background: #eee; color: #333; padding: 4px 10px; border-radius: 6px; font-weight: bold;">Hızlı Teslimat</span>
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="nova-price-box">
+                                <span style="font-size: 1.6rem; font-weight: 900;">{{ product.price }}</span>
+                                <span style="font-size: 1rem; opacity: 0.9; margin-left: 5px;">₺</span>
+                            </div>
+
+                            <form action="{% url 'sepet_ekle' product.id %}" method="POST">
+                                {% csrf_token %}
+                                <div class="qty-nova border">
+                                    <button type="button" class="btn btn-sm" onclick="this.parentNode.querySelector('input').stepDown()" style="font-weight: bold;">-</button>
+                                    <input type="number" name="quantity" value="1" min="1" readonly class="qty-input-nova">
+                                    <button type="button" class="btn btn-sm" onclick="this.parentNode.querySelector('input').stepUp()" style="font-weight: bold;">+</button>
+                                </div>
+                                
+                                <button type="submit" class="nova-btn shadow-lg">
+                                    <i class="fas fa-cart-plus me-2"></i> Sepete Ekle
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <h3 class="text-muted">Bu kategoride henüz ürün bulunmamaktadır.</h3>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

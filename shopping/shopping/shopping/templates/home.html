@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container animate__animated animate__fadeIn">
+    <div class="text-center my-5 p-5 hero-section shadow-lg" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d3436 100%); border-radius: 30px; border-bottom: 5px solid #f1c40f;">
+        <h1 class="display-4 fw-bold text-white mb-3">
+            <i class="fas fa-bolt text-warning me-2"></i>Aladjmichi ElectroMart
+        </h1>
+        <p class="lead text-light opacity-75">Geleceğin Teknolojisi، En Kaliteli Ürünler ve En Uygun Fiyatlarla Kapınızda!</p>
+        <div class="mt-4">
+            <a href="#urunler" class="btn btn-warning fw-bold px-4 py-2 rounded-pill shadow">Şimdi Keşfet</a>
+        </div>
+    </div>
+
+    <div class="mb-5">
+        <h3 class="fw-bold mb-4 d-flex align-items-center">
+            <span class="bg-warning p-2 rounded-3 me-3" style="width: 10px; height: 35px;"></span>
+            Kategoriler
+        </h3>
+        <div class="row g-4">
+            {% for category in categories %}
+            <div class="col-6 col-md-3 col-lg-2">
+                <div class="card h-100 border-0 text-center category-card shadow-sm pt-3">
+                    <div class="mx-auto shadow-sm p-1 bg-white rounded-circle mb-3" style="width: 100px; height: 100px; overflow: hidden; border: 2px solid #f1c40f;">
+                        {% if category.category_image %}
+                            <img src="{{ category.category_image.url }}" class="img-fluid w-100 h-100" style="object-fit: cover;" alt="{{ category.category_name }}">
+                        {% else %}
+                            <i class="fas fa-box fa-3x mt-3 text-muted opacity-25"></i>
+                        {% endif %}
+                    </div>
+                    <div class="card-body p-2">
+                        <h6 class="fw-bold text-dark">{{ category.category_name }}</h6>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <hr class="my-5 opacity-25" id="urunler">
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 shadow-sm bg-white border-top border-primary border-5 h-100">
+                <h4 class="fw-bold mb-4 text-primary d-flex align-items-center">
+                    <i class="fas fa-laptop me-2"></i>Elektronik
+                </h4>
+                
+                <div class="product-card-small mb-4">
+                    <div class="img-wrapper p-3 bg-light rounded-3 mb-3">
+                        <img src="{% static 'shopping/kategori_resimleri/1189964.jpg' %}" class="img-fluid" alt="HP EliteBook">
+                    </div>
+                    <h6 class="fw-bold text-dark">HP EliteBook Pro</h6>
+                    <p class="text-primary fs-5 fw-bold mb-2">14.350 ₺</p>
+                    <button class="btn btn-dark w-100 rounded-pill btn-sm py-2">
+                        <i class="fas fa-cart-plus me-1"></i> Sepete Ekle
+                    </button>
+                </div>
+
+                <div class="product-card-small">
+                    <div class="img-wrapper p-3 bg-light rounded-3 mb-3">
+                        <img src="https://reimg-teknosa-cloud-prod.mncdn.com/mnresize/600/600/productimage/786337814/786337814_0_MC/6a54dd80bf1b4f978563a8cdea980a37.png" class="img-fluid">
+                    </div>
+                    <h6 class="fw-bold text-dark">Monster Tulpar Gaming</h6>
+                    <p class="text-primary fs-5 fw-bold mb-2">18.650 ₺</p>
+                    <button class="btn btn-dark w-100 rounded-pill btn-sm py-2">
+                        <i class="fas fa-cart-plus me-1"></i> Sepete Ekle
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 shadow-sm bg-white border-top border-success border-5 h-100">
+                <h4 class="fw-bold mb-4 text-success d-flex align-items-center">
+                    <i class="fas fa-home me-2"></i>Kişisel Bakım & Ev
+                </h4>
+                
+                <div class="product-card-small mb-4">
+                    <div class="img-wrapper p-3 bg-light rounded-3 mb-3">
+                        <img src="https://astucesdegrandmere.net/wp-content/uploads/2018/12/produit-vaisselle.png" class="img-fluid">
+                    </div>
+                    <h6 class="fw-bold text-dark">Bulaşık Deterjanı Premium</h6>
+                    <p class="text-success fs-5 fw-bold mb-2">120 ₺</p>
+                    <button class="btn btn-outline-success w-100 rounded-pill btn-sm py-2">
+                        <i class="fas fa-cart-plus me-1"></i> Sepete Ekle
+                    </button>
+                </div>
+
+                <div class="product-card-small">
+                    <div class="img-wrapper p-3 bg-light rounded-3 mb-3">
+                        <img src="https://i.pinimg.com/236x/a4/5e/a8/a45ea8ec920ed46f3c56ade554c144d7.jpg" class="img-fluid">
+                    </div>
+                    <h6 class="fw-bold text-dark">Profesyonel Saç Serumu</h6>
+                    <p class="text-success fs-5 fw-bold mb-2">245 ₺</p>
+                    <button class="btn btn-outline-success w-100 rounded-pill btn-sm py-2">
+                        <i class="fas fa-cart-plus me-1"></i> Sepete Ekle
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 shadow-sm bg-white border-top border-warning border-5 h-100">
+                <h4 class="fw-bold mb-4 text-warning d-flex align-items-center">
+                    <i class="fas fa-tshirt me-2"></i>Giyim & Spor
+                </h4>
+                
+                <div class="product-card-small mb-4 text-center">
+                    <div class="img-wrapper p-3 bg-light rounded-3 mb-3">
+                        <img src="https://www.foot-sport.com/cdn/shop/files/MAILLOT-REAL-MADRID-DOMICILE-2023-2024-MBAPPE-1.jpg" class="img-fluid">
+                    </div>
+                    <h6 class="fw-bold text-dark">Real Madrid 24/25 Forma</h6>
+                    <p class="text-warning fs-5 fw-bold mb-2">1.850 ₺</p>
+                    <button class="btn btn-warning w-100 rounded-pill btn-sm py-2 text-white fw-bold">
+                        <i class="fas fa-cart-plus me-1"></i> Sepete Ekle
+                    </button>
+                </div>
+
+                <div class="product-card-small text-center">
+                    <div class="img-wrapper p-3 bg-light rounded-3 mb-3">
+                        <img src="https://8f08a8-ss.akinoncloudcdn.com/products/2024/06/03/28747972/f3b6c3e4-4ded-4da2-95b6-8d2a2d123c32_size1920x1920_cropCenter.jpg" class="img-fluid">
+                    </div>
+                    <h6 class="fw-bold text-dark">Nike Pro Tracksuit</h6>
+                    <p class="text-warning fs-5 fw-bold mb-2">3.200 ₺</p>
+                    <button class="btn btn-warning w-100 rounded-pill btn-sm py-2 text-white fw-bold">
+                        <i class="fas fa-cart-plus me-1"></i> Sepete Ekle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* تحسينات التصميم */
+    .category-card { transition: all 0.3s; cursor: pointer; border-radius: 20px !important; }
+    .category-card:hover { transform: translateY(-10px); background-color: #f1c40f; color: white !important; }
+    .category-card:hover h6 { color: white !important; }
+    
+    .img-wrapper { height: 160px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .img-wrapper img { max-height: 100%; transition: transform 0.5s; }
+    .product-card-small:hover img { transform: scale(1.1); }
+    
+    .product-card-small { border-bottom: 1px solid #f1f1f1; padding-bottom: 20px; transition: 0.3s; }
+    .product-card-small:last-child { border-bottom: none; }
+    
+    .hero-section { position: relative; overflow: hidden; }
+    .hero-section::before { content: ''; position: absolute; top: -50%; right: -20%; width: 400px; height: 400px; background: rgba(241, 196, 15, 0.1); border-radius: 50%; }
+</style>
+{% endblock %}

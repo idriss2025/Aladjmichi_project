@@ -1,0 +1,80 @@
+{% for category in categories %}
+<div class="category-block mb-5 animate__animated animate__fadeInUp">
+    <h3 class="fw-bold mb-4 d-flex align-items-center" style="color: #1a1a1a;">
+        <span class="bg-warning me-3" style="width: 6px; height: 30px; display: inline-block; border-radius: 3px;"></span>
+        {{ category.category_name }} </h3>
+
+    <div class="row g-4">
+        {% for product in category.products.all %} <div class="col-md-4 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm product-card-hover" style="border-radius: 20px; overflow: hidden;">
+                
+                <div class="position-relative" style="height: 200px; background: #fdfdfd;">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top w-100 h-100" style="object-fit: contain; padding: 15px;" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="d-flex align-items-center justify-content-center h-100 bg-light text-muted opacity-50">
+                            <i class="fas fa-image fa-3x"></i>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="card-body d-flex flex-column p-4">
+                    <h6 class="fw-bold text-dark mb-1">{{ product.name }}</h6>
+                    <p class="text-muted small mb-3">Premium Kalite</p>
+                    
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fs-5 fw-bold text-dark">{{ product.price }} ₺</span>
+                        </div>
+
+                        <form method="post" action="{% url 'sepet_ekle' product.id %}">
+                            {% csrf_token %}
+                            
+                            <div class="input-group input-group-sm mb-2 shadow-sm rounded-pill overflow-hidden border">
+                                <span class="input-group-text bg-white border-0">Adet:</span>
+                                <input type="number" name="quantity" value="1" min="1" 
+                                       class="form-control border-0 text-center fw-bold" 
+                                       style="box-shadow: none;">
+                            </div>
+
+                            <button type="submit" class="btn btn-dark w-100 rounded-pill py-2 fw-bold shadow-sm btn-add-cart">
+                                <i class="fas fa-cart-plus me-2 text-warning"></i> Sepete Ekle
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-light border text-center rounded-4 py-4">
+                <i class="fas fa-box-open fa-2x mb-2 text-muted"></i>
+                <p class="mb-0 text-muted">Bu kategoride henüz ürün bulunmamaktadır.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endfor %}
+
+<style>
+    /* تأثيرات البطاقة */
+    .product-card-hover {
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.05) !important;
+    }
+    .product-card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+        border-color: #f1c40f !important;
+    }
+    
+    .btn-add-cart {
+        transition: 0.3s;
+    }
+    .btn-add-cart:hover {
+        background: #f1c40f !important;
+        color: #000 !important;
+        border-color: #f1c40f !important;
+    }
+</style>

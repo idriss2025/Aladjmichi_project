@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% if messages %}
+<div class="container mt-3">
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm" role="alert" style="border-radius: 12px;">
+            <i class="fas fa-info-circle me-2"></i> {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="row justify-content-center mt-5 mb-5 animate__animated animate__zoomIn">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0" style="border-radius: 20px; overflow: hidden;">
+            
+            <div class="card-header text-center" style="background: linear-gradient(135deg, #2c3e50 0%, #000000 100%); color: white; padding: 40px;">
+                <i class="fas fa-bolt fa-4x mb-3 animate__animated animate__bounceInDown" style="color: #f1c40f;"></i>
+                <h2 class="fw-bold mb-0">Aladjmichi ElectroMart</h2>
+                <p class="small opacity-75 mt-2">Elektronik dünyasına hoş geldiniz</p>
+            </div>
+
+            <div class="card-body p-5 bg-white">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label for="username" class="form-label fw-bold text-dark">
+                            <i class="fas fa-user text-dark me-1"></i> Kullanıcı Adı
+                        </label>
+                        <input type="text" class="form-control form-control-lg border-2 shadow-sm" 
+                               name="username" id="username" 
+                               placeholder="Kullanıcı adınızı giriniz" 
+                               required style="border-radius: 12px; font-size: 1rem;">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-bold text-dark">
+                            <i class="fas fa-lock text-dark me-1"></i> Şifre
+                        </label>
+                        <input type="password" class="form-control form-control-lg border-2 shadow-sm" 
+                               name="password" id="password" 
+                               placeholder="Şifrenizi giriniz" 
+                               required style="border-radius: 12px; font-size: 1rem;">
+                    </div>
+                    
+                    <div class="d-grid mb-4">
+                        <button type="submit" class="btn btn-dark btn-lg shadow" style="border-radius: 12px;">
+                            <i class="fas fa-sign-in-alt me-2"></i> Giriş Yap
+                        </button>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-muted mb-1">Henüz hesabınız yok mu?</p>
+                        <a href="/accounts/register" class="text-decoration-none fw-bold" style="color: #2c3e50;">
+                            <i class="fas fa-user-plus me-1"></i> Yeni Hesap Oluştur
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-footer text-center bg-light py-3">
+                <small class="text-muted">© 2026 <b>İdriss Aladjmichi</b> - Aladjmichi ElectroMart</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus {
+        border-color: #2c3e50 !important;
+        box-shadow: 0 0 0 0.25rem rgba(44, 62, 80, 0.15) !important;
+    }
+    .btn-dark:hover {
+        background-color: #000 !important;
+        transform: translateY(-2px);
+        transition: 0.3s;
+    }
+</style>
+
+{% endblock %}

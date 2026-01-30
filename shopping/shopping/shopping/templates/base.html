@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aladjmichi ElectroMart 🛒 | Geleceğin Teknolojisi</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        /* إعدادات الهوية البصرية لمتجر Aladjmichi */
+        body {
+            background-color: #f8f9fa; /* خلفية فاتحة مريحة */
+            color: #1a1a1a; 
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* تنسيق الحاوية الرئيسية لتكون مرنة */
+        .main-content {
+            flex: 1; /* يدفع الفوتر للأسفل دائماً */
+            padding-bottom: 3rem;
+        }
+
+        /* تنسيق الأزرار الذهبية والخدمات */
+        .btn-custom {
+            background-color: #f1c40f !important;
+            color: #000 !important;
+            font-weight: 600;
+            border-radius: 10px;
+            border: none;
+            transition: 0.3s all;
+        }
+
+        .btn-custom:hover {
+            background-color: #000 !important;
+            color: #f1c40f !important;
+            transform: translateY(-2px);
+        }
+
+        /* تأثيرات الظلال للبطاقات */
+        .shadow-custom {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important;
+        }
+    </style>
+</head>
+<body>
+
+    {% include 'navbar.html' %}
+
+    <main class="main-content">
+        <div class="container">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+    <footer class="py-4 mt-auto border-top bg-white">
+        <div class="container text-center">
+            <p class="mb-0 text-muted">
+                &copy; 2026 <b>Aladjmichi ElectroMart</b> | 
+                <span class="text-dark">İdriss Aladjmichi</span> tarafından geliştirilmiştir.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
