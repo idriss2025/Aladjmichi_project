@@ -1,14 +1,15 @@
-1-GRUP ADI:
-  NOVASHOPPING
-2-GRUP UYELERININ ADLARI:
--ABAKAR ABDRAMAN HISSENE
--ABDALLAH HABIB HAMID
-3-PROJE ADI:
-  SHOPPING
-4-PROJE AMACI:
-Projemizin amacı çevrimiçi bir mağaza oluşturmaktır.
-5-hangi grup üyesi hangi app den sorumlu:
-shopping, shop ve category app olanlar sorumlusu(ABAKAR ABDRAMAN HISSENE)
-accounts app olan sorumlusu(ABDALLAH HABIB HAMID)
+1- GRUP ADI:
+   ALADJMICHI_PROJECT
 
+2- GRUP UYELERININ ADLARI:
+   - OUMAR MAHAMAT IDRISS
 
+3- PROJE ADI:
+   Aladjmichi_ElectroMart
+
+4- PROJE AMACI:
+   Projemim amacı çevrimiçi bir elektronik ve ürün mağazası oluşturmaktır.
+
+5- hangi grup üyesi hangi app'den sorumlu:
+   - shopping, shop ve category app sorumlusu: OUMAR MAHAMAT IDRISS
+   - accounts app sorumlusu: OUMAR MAHAMAT IDRISS
